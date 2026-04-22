@@ -1,0 +1,31 @@
+{
+  "name": "opencode-jinguobyte-adapter",
+  "version": "1.0.0",
+  "description": "OpenCode plugin adapter for JinguoByte New API proxy, fixing tool-call compatibility issues",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node proxy.js"
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "jinguobyte",
+    "new-api",
+    "proxy",
+    "claude"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "@opencode-ai/plugin": "^1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tao/opencode-jinguobyte-adapter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tao/opencode-jinguobyte-adapter/issues"
+  },
+  "homepage": "https://github.com/tao/opencode-jinguobyte-adapter#readme"
+}

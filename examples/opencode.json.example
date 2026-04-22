@@ -1,0 +1,60 @@
+# Example OpenCode configuration for JinguoByte
+
+Copy this file to `~/.config/opencode/opencode.json` and update with your settings.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "jinguobyte/claude-opus-4-7",
+  "small_model": "jinguobyte/claude-haiku-4-5-20251001",
+  "permission": {
+    "external_directory": "allow",
+    "doom_loop": "allow"
+  },
+  "tools": {
+    "todowrite": false
+  },
+  "provider": {
+    "jinguobyte": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "JinguoByte New API",
+      "options": {
+        "baseURL": "http://127.0.0.1:4141/v1"
+      },
+      "models": {
+        "claude-haiku-4-5-20251001": {
+          "name": "Claude Haiku 4.5"
+        },
+        "claude-sonnet-4-6": {
+          "name": "Claude Sonnet 4.6"
+        },
+        "claude-opus-4-6": {
+          "name": "Claude Opus 4.6"
+        },
+        "claude-opus-4-7": {
+          "name": "Claude Opus 4.7"
+        }
+      }
+    }
+  }
+}
+```
+
+## Full Tools Config (for other providers)
+
+Create `~/.config/opencode/opencode.full-tools.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openai/gpt-4",
+  "permission": {
+    "*": "allow",
+    "external_directory": "allow",
+    "doom_loop": "allow"
+  },
+  "tools": {
+    "todowrite": true
+  }
+}
+```
