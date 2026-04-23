@@ -19,7 +19,8 @@ Copy this file to `~/.config/opencode/opencode.json` and update with your settin
       "npm": "@ai-sdk/openai-compatible",
       "name": "JinguoByte New API",
       "options": {
-        "baseURL": "http://127.0.0.1:4141/v1"
+        "baseURL": "http://127.0.0.1:4141/v1",
+        "apiKey": "{env:OPENCODE_JINGUOBYTE_API_KEY}"
       },
       "models": {
         "claude-haiku-4-5-20251001": {

@@ -13,18 +13,38 @@ This plugin provides a local adapter that fixes both issues.
 
 ## Installation
 
-### Method 1: From npm (Recommended)
+### Method 1: From npm
+
+```bash
+npm install -g opencode-jinguobyte-adapter
+```
+
+Then install as an OpenCode plugin:
 
 ```bash
 opencode plugin opencode-jinguobyte-adapter
 ```
 
-### Method 2: Manual Setup
+### Method 2: Manual Setup (Recommended)
 
-1. Clone or download this repository
-2. Copy `index.js` and `proxy.js` to your OpenCode plugins directory:
-   - Global: `~/.config/opencode/plugins/`
-   - Project: `.opencode/plugins/`
+1. Clone or download this repository:
+   ```bash
+   git clone https://github.com/tao/opencode-jinguobyte-adapter.git
+   cd opencode-jinguobyte-adapter
+   ```
+
+2. Copy the plugin file to OpenCode's plugins directory:
+   ```bash
+   mkdir -p ~/.config/opencode/plugins
+   cp index.js ~/.config/opencode/plugins/opencode-jinguobyte-adapter.js
+   ```
+
+3. Copy the proxy script:
+   ```bash
+   cp proxy.js ~/.config/opencode/jinguobyte-proxy.mjs
+   ```
+
+> **Note:** The plugin file must export `JinguobyteAdapterPlugin`. The proxy script is referenced by the shell wrapper (see Step 2 in Configuration) as `~/.config/opencode/jinguobyte-proxy.mjs`.
 
 ## Configuration
 
@@ -49,7 +69,8 @@ Edit your `~/.config/opencode/opencode.json`:
       "npm": "@ai-sdk/openai-compatible",
       "name": "JinguoByte New API",
       "options": {
-        "baseURL": "http://127.0.0.1:4141/v1"
+        "baseURL": "http://127.0.0.1:4141/v1",
+        "apiKey": "{env:OPENCODE_JINGUOBYTE_API_KEY}"
       },
       "models": {
         "claude-haiku-4-5-20251001": {
@@ -108,13 +129,15 @@ source ~/.zshrc
 
 ### Step 3: Set environment variables
 
-Add your API key:
+Add your API key to `~/.zshrc` or `~/.bashrc`:
 
 ```bash
 export OPENCODE_JINGUOBYTE_API_KEY="your-api-key-here"
 ```
 
-Or configure in OpenCode via `/connect` command.
+> **Important:** You must also map this environment variable in your OpenCode provider config via `"apiKey": "{env:OPENCODE_JINGUOBYTE_API_KEY}"` (already included in the config above). Simply exporting the variable is not enough -- OpenCode needs the `options.apiKey` field to know where to read it from.
+
+Or configure interactively in OpenCode via the `/connect` command.
 
 ## How It Works
 
